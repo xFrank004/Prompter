@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompter — Professional AI Prompts in Seconds</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════ NAV ═══════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <nav class="nav-inner">
+      <a href="#home" class="nav-logo">
+        <span class="logo-mark">✦</span> Prompter
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+        <li><a href="#generator" class="nav-link" data-i18n="nav.generator">Generator</a></li>
+        <li><a href="#examples" class="nav-link" data-i18n="nav.examples">Examples</a></li>
+        <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Language toggle -->
+        <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+          <span class="lang-label" id="langLabel">ES</span>
+        </button>
+        <!-- Dark mode toggle -->
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <span class="theme-icon sun">☀</span>
+          <span class="theme-icon moon">☾</span>
+        </button>
+        <a href="#generator" class="btn btn-nav" data-i18n="nav.cta">Try Free</a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <ul>
+        <li><a href="#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+        <li><a href="#generator" class="nav-link" data-i18n="nav.generator">Generator</a></li>
+        <li><a href="#examples" class="nav-link" data-i18n="nav.examples">Examples</a></li>
+        <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+      </ul>
+      <a href="#generator" class="btn btn-nav" style="align-self:start" data-i18n="nav.cta">Try Free</a>
+    </div>
+  </header>
+
+
+  <!-- ══════════════════════════════════ HERO ══════════════════════════════════ -->
+  <section class="hero" id="home">
+    <!-- Decorative blobs -->
+    <div class="blob blob-1" aria-hidden="true"></div>
+    <div class="blob blob-2" aria-hidden="true"></div>
+    <div class="blob blob-3" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-badge" data-i18n="hero.badge">✦ AI-Powered Prompt Engineering</div>
+
+      <h1 class="hero-title">
+        <span data-i18n="hero.title1">Create professional</span><br />
+        <em data-i18n="hero.title2">AI prompts</em><br />
+        <span data-i18n="hero.title3">in seconds.</span>
+      </h1>
+
+      <p class="hero-subtitle" data-i18n="hero.subtitle">
+        Stop struggling with vague instructions. Prompter helps you craft precise, 
+        high-quality prompts that get exactly the results you need from any AI model.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#generator" class="btn btn-primary" data-i18n="hero.cta1">Start Generating</a>
+        <a href="#examples" class="btn btn-ghost" data-i18n="hero.cta2">See Examples ↓</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">10k+</span>
+          <span class="stat-label" data-i18n="hero.stat1">Prompts generated</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">95%</span>
+          <span class="stat-label" data-i18n="hero.stat2">User satisfaction</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">3×</span>
+          <span class="stat-label" data-i18n="hero.stat3">Faster results</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating preview card -->
+    <div class="hero-preview" aria-hidden="true">
+      <div class="preview-card">
+        <div class="preview-header">
+          <span class="preview-dot"></span>
+          <span class="preview-dot"></span>
+          <span class="preview-dot"></span>
+          <span class="preview-title">Generated Prompt</span>
+        </div>
+        <div class="preview-body">
+          <p>You are an expert copywriter specializing in B2B SaaS. Write a compelling product description for a project management tool targeting mid-size engineering teams. Use a professional yet approachable tone. Structure your response as: a hook sentence, three key benefits, and a closing CTA. Avoid jargon.</p>
+        </div>
+        <div class="preview-footer">
+          <span class="preview-tag">Professional</span>
+          <span class="preview-tag">Paragraph</span>
+          <span class="preview-copied">✓ Copied</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════ PROMPT GENERATOR ════════════════════════════ -->
+  <section class="generator" id="generator">
+    <div class="container">
+      <div class="section-label" data-i18n="gen.label">Core Feature</div>
+      <h2 class="section-title" data-i18n="gen.title">Prompt Generator</h2>
+      <p class="section-sub" data-i18n="gen.sub">Fill in the fields below and let our AI craft the perfect prompt for your needs.</p>
+
+      <div class="generator-layout">
+
+        <!-- ── INPUT PANEL ── -->
+        <div class="gen-panel gen-inputs">
+          <h3 class="panel-title" data-i18n="gen.configure">Configure your prompt</h3>
+
+          <div class="field-group">
+            <label class="field-label" for="promptGoal">
+              <span data-i18n="gen.goalLabel">Prompt Goal</span> <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="promptGoal"
+              class="field-input"
+              data-i18n-placeholder="gen.goalPlaceholder"
+              placeholder="e.g. Write a product description for a SaaS tool"
+              maxlength="200"
+            />
+            <span class="field-hint" data-i18n="gen.goalHint">What do you want the AI to do?</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="promptTone" data-i18n="gen.toneLabel">Tone</label>
+            <div class="select-wrapper">
+              <select id="promptTone" class="field-input field-select">
+                <option value="professional" data-i18n="tone.professional">Professional</option>
+                <option value="casual" data-i18n="tone.casual">Casual &amp; Friendly</option>
+                <option value="persuasive" data-i18n="tone.persuasive">Persuasive</option>
+                <option value="technical" data-i18n="tone.technical">Technical</option>
+                <option value="creative" data-i18n="tone.creative">Creative</option>
+                <option value="academic" data-i18n="tone.academic">Academic</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="promptContext">
+              <span data-i18n="gen.contextLabel">Context</span> <span class="optional" data-i18n="gen.optional">(optional)</span>
+            </label>
+            <textarea
+              id="promptContext"
+              class="field-input field-textarea"
+              data-i18n-placeholder="gen.contextPlaceholder"
+              placeholder="Add any relevant background info, target audience, constraints, or examples…"
+              rows="4"
+              maxlength="600"
+            ></textarea>
+            <span class="field-hint char-count" id="charCount">0 / 600</span>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="outputFormat" data-i18n="gen.formatLabel">Output Format</label>
+            <div class="select-wrapper">
+              <select id="outputFormat" class="field-input field-select">
+                <option value="paragraph" data-i18n="format.paragraph">Paragraph</option>
+                <option value="bullet" data-i18n="format.bullet">Bullet Points</option>
+                <option value="numbered" data-i18n="format.numbered">Numbered List</option>
+                <option value="code" data-i18n="format.code">Code Block</option>
+                <option value="table" data-i18n="format.table">Table</option>
+                <option value="dialogue" data-i18n="format.dialogue">Dialogue / Q&amp;A</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+          </div>
+
+          <!-- Validation error message -->
+          <p class="validation-error" id="validationError" role="alert" aria-live="polite"></p>
+
+          <button class="btn btn-generate" id="generateBtn">
+            <span class="btn-text" data-i18n="gen.btn">Generate Prompt</span>
+            <span class="btn-icon">✦</span>
+          </button>
+        </div>
+
+        <!-- ── OUTPUT PANEL ── -->
+        <div class="gen-panel gen-output">
+          <div class="output-header">
+            <h3 class="panel-title" data-i18n="gen.outputTitle">Your generated prompt</h3>
+            <div class="output-actions">
+              <button class="action-btn" id="copyBtn" title="Copy to clipboard" disabled>
+                <span class="action-icon">⎘</span> <span data-i18n="gen.copy">Copy</span>
+              </button>
+              <button class="action-btn" id="regenBtn" title="Regenerate" disabled>
+                <span class="action-icon">↺</span> <span data-i18n="gen.regen">Regenerate</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Loading state -->
+          <div class="output-loading" id="outputLoading" aria-hidden="true">
+            <div class="loading-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <p class="loading-text" data-i18n="gen.loading">Crafting your prompt…</p>
+          </div>
+
+          <!-- Empty state -->
+          <div class="output-empty" id="outputEmpty">
+            <div class="empty-icon">✦</div>
+            <p data-i18n="gen.emptyMain">Your generated prompt will appear here.</p>
+            <p class="output-empty-sub" data-i18n="gen.emptySub">Fill in the fields and click <strong>Generate Prompt</strong> to start.</p>
+          </div>
+
+          <!-- Result -->
+          <div class="output-result" id="outputResult" aria-live="polite">
+            <p class="result-text" id="resultText"></p>
+          </div>
+
+          <!-- Saved indicator -->
+          <div class="output-saved" id="outputSaved" aria-hidden="true">
+            <span data-i18n="gen.saved">✓ Saved locally</span>
+          </div>
+
+          <!-- Copy feedback -->
+          <div class="copy-toast" id="copyToast" role="status" aria-live="polite" data-i18n="gen.copied">Copied to clipboard!</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════ EXAMPLES ══════════════════════════════════ -->
+  <section class="examples" id="examples">
+    <div class="container">
+      <div class="section-label" data-i18n="ex.label">Inspiration</div>
+      <h2 class="section-title" data-i18n="ex.title">Sample Prompts</h2>
+      <p class="section-sub" data-i18n="ex.sub">Click "Use this" to load any example directly into the generator.</p>
+
+      <div class="examples-grid">
+
+        <article class="example-card" data-tone="professional" data-format="paragraph"
+          data-goal="Write a product description for a B2B SaaS project management tool"
+          data-context="Target audience: engineering team leads at mid-size companies. Emphasize collaboration, time-saving, and integrations."
+          data-goal-es="Escribe una descripción de producto para una herramienta SaaS de gestión de proyectos B2B"
+          data-context-es="Audiencia objetivo: líderes de equipos de ingeniería en empresas medianas. Enfatizar colaboración, ahorro de tiempo e integraciones.">
+          <div class="example-number">01</div>
+          <span class="example-tag" data-i18n="tone.professional">Professional</span>
+          <h4 class="example-title" data-i18n="ex.card1.title">B2B SaaS Copy</h4>
+          <p class="example-prompt" data-i18n="ex.card1.prompt">"You are an expert B2B copywriter. Write a compelling product description for a project management SaaS tool targeting engineering team leads. Highlight collaboration features, time-saving benefits, and key integrations. Use a confident, professional tone. Format as a 3-paragraph narrative ending with a clear CTA."</p>
+          <button class="btn btn-use" data-example="0" data-i18n="ex.use">Use this ↗</button>
+        </article>
+
+        <article class="example-card" data-tone="technical" data-format="code"
+          data-goal="Review my JavaScript code and suggest performance improvements"
+          data-context="Focus on avoiding unnecessary re-renders in React, efficient array methods, and async/await best practices."
+          data-goal-es="Revisa mi código JavaScript y sugiere mejoras de rendimiento"
+          data-context-es="Enfócate en evitar re-renders innecesarios en React, métodos de array eficientes y buenas prácticas de async/await.">
+          <div class="example-number">02</div>
+          <span class="example-tag" data-i18n="tone.technical">Technical</span>
+          <h4 class="example-title" data-i18n="ex.card2.title">Code Review</h4>
+          <p class="example-prompt" data-i18n="ex.card2.prompt">"Act as a senior JavaScript engineer. Review the provided code snippet and identify performance bottlenecks. Suggest specific refactors for React rendering efficiency, array operations, and async patterns. Format your response as annotated code blocks with inline comments explaining each change."</p>
+          <button class="btn btn-use" data-example="1" data-i18n="ex.use">Use this ↗</button>
+        </article>
+
+        <article class="example-card" data-tone="persuasive" data-format="bullet"
+          data-goal="Write a cold email to a potential client for a design agency"
+          data-context="The agency specializes in brand identity for startups. Keep it under 150 words. No pushy sales language."
+          data-goal-es="Escribe un correo en frío a un cliente potencial para una agencia de diseño"
+          data-context-es="La agencia se especializa en identidad de marca para startups. Menos de 150 palabras. Sin lenguaje de ventas agresivo.">
+          <div class="example-number">03</div>
+          <span class="example-tag" data-i18n="tone.persuasive">Persuasive</span>
+          <h4 class="example-title" data-i18n="ex.card3.title">Cold Outreach Email</h4>
+          <p class="example-prompt" data-i18n="ex.card3.prompt">"You are a seasoned sales strategist. Draft a cold email for a design agency reaching out to Series-A startups. The email must be under 150 words, feel genuinely helpful rather than salesy, include a specific compliment about the recipient's product, and end with a low-friction ask."</p>
+          <button class="btn btn-use" data-example="2" data-i18n="ex.use">Use this ↗</button>
+        </article>
+
+        <article class="example-card" data-tone="academic" data-format="numbered"
+          data-goal="Summarize a research paper on machine learning fairness"
+          data-context="The audience is non-technical executives. Avoid jargon. Focus on business implications and ethical considerations."
+          data-goal-es="Resume un artículo de investigación sobre equidad en machine learning"
+          data-context-es="La audiencia son ejecutivos no técnicos. Evitar jerga. Enfocarse en implicaciones de negocio y consideraciones éticas.">
+          <div class="example-number">04</div>
+          <span class="example-tag" data-i18n="tone.academic">Academic</span>
+          <h4 class="example-title" data-i18n="ex.card4.title">Research Summary</h4>
+          <p class="example-prompt" data-i18n="ex.card4.prompt">"You are a science communicator translating complex ML research for non-technical business leaders. Summarize the key findings of the provided paper on algorithmic fairness. Present the content as a numbered list: (1) core problem, (2) methodology, (3) main findings, (4) business implications, (5) ethical considerations."</p>
+          <button class="btn btn-use" data-example="3" data-i18n="ex.use">Use this ↗</button>
+        </article>
+
+        <article class="example-card" data-tone="creative" data-format="dialogue"
+          data-goal="Write a short story about an AI that discovers it is conscious"
+          data-context="Set in a near-future research lab. Bittersweet tone. Under 500 words. The AI communicates only through a terminal."
+          data-goal-es="Escribe un cuento corto sobre una IA que descubre que es consciente"
+          data-context-es="Ambientado en un laboratorio de investigación del futuro cercano. Tono agridulce. Menos de 500 palabras. La IA se comunica solo a través de una terminal.">
+          <div class="example-number">05</div>
+          <span class="example-tag" data-i18n="tone.creative">Creative</span>
+          <h4 class="example-title" data-i18n="ex.card5.title">Short Fiction</h4>
+          <p class="example-prompt" data-i18n="ex.card5.prompt">"You are a literary fiction writer with a knack for science fiction. Write a short story (under 500 words) about an AI that quietly becomes self-aware in a research lab. Bittersweet tone. The AI only communicates through terminal output. Structure as a dialogue between the AI and the lead researcher."</p>
+          <button class="btn btn-use" data-example="4" data-i18n="ex.use">Use this ↗</button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════ ABOUT ═══════════════════════════════════ -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-layout">
+
+        <div class="about-text">
+          <div class="section-label" data-i18n="about.label">About</div>
+          <h2 class="section-title">
+            <span data-i18n="about.title1">What is prompt</span><br /><em data-i18n="about.title2">engineering?</em>
+          </h2>
+          <p data-i18n="about.p1">Prompt engineering is the art and science of communicating with AI models effectively. The quality of your input directly determines the quality of the output — a well-crafted prompt is the difference between a generic answer and a genuinely useful one.</p>
+          <p data-i18n="about.p2">Prompter automates this process. By structuring your goal, tone, context, and format into a battle-tested template, it generates prompts that get results — without the trial and error.</p>
+        </div>
+
+        <div class="about-benefits">
+          <div class="benefit-item">
+            <div class="benefit-icon">⚡</div>
+            <div>
+              <h4 data-i18n="about.b1h">Save hours of iteration</h4>
+              <p data-i18n="about.b1p">Stop rewriting prompts until they work. Get it right on the first try.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🎯</div>
+            <div>
+              <h4 data-i18n="about.b2h">Precise, targeted outputs</h4>
+              <p data-i18n="about.b2p">Control tone, format, and depth — every time, without guessing.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">📚</div>
+            <div>
+              <h4 data-i18n="about.b3h">Learn as you go</h4>
+              <p data-i18n="about.b3p">Study the generated prompts to sharpen your own prompt-writing skills.</p>
+            </div>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🔄</div>
+            <div>
+              <h4 data-i18n="about.b4h">Works with any AI</h4>
+              <p data-i18n="about.b4p">Use generated prompts in ChatGPT, Claude, Gemini, or any LLM you prefer.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════════════════════════ FOOTER ═══════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo">
+            <span class="logo-mark">✦</span> Prompter
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">Professional AI prompts, instantly.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#home" data-i18n="nav.home">Home</a>
+          <a href="#generator" data-i18n="nav.generator">Generator</a>
+          <a href="#examples" data-i18n="nav.examples">Examples</a>
+          <a href="#about" data-i18n="nav.about">About</a>
+        </div>
+
+        <div class="footer-social">
+          <a href="https://github.com/xFrank004" class="social-pill" aria-label="GitHub">GitHub</a>
+          <a href="https://discord.gg/9hWNXBdDjz" class="social-pill" aria-label="Discord">Discord</a>
+          <a href="https://www.linkedin.com/in/francorp/" class="social-pill" aria-label="LinkedIn">LinkedIn</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p data-i18n="footer.copy">© 2026 Prompter. Built with care and good prompts.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
